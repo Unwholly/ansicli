@@ -1,3 +1,5 @@
+import sys
+
 class Ansi:
     ESC = '\x1B'
     CSI = '\x9B'
@@ -15,6 +17,11 @@ class Ansi:
     CR = '\x0D' # Carriage Return
     ESC = '\x1B' # Escape
     DEL = '\x7F' # Delete
+
+    @staticmethod
+    def ssw(v,flush:bool=True):
+        sys.stdout.write(v)
+        if flush: sys.stdout.flush()
 
 class AnsiStyle:
     RESET = 0
